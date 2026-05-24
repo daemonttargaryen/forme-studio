@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Forme Studio — Precision Beauty, Sliema Malta</title>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--white:#FFF;--off:#F8F8F6;--pale:#F2F2EE;--line:#E0E0D8;--ink:#111110;--mid:#888880;--warm:#C8A882;--border:#E0E0D8}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:'Didact Gothic',sans-serif;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.75rem 3rem;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+nav.scrolled{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:1.1rem 3rem}
+.logo{font-family:'Cormorant',serif;font-size:22px;font-weight:300;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.logo span{font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s;border-bottom:1px solid transparent;padding-bottom:2px}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-book{color:var(--white) !important;background:var(--ink);padding:10px 24px;border:none !important}
+.nav-book:hover{background:#333 !important}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none}
+.hamburger span{display:block;width:20px;height:1px;background:var(--ink)}
+.mob{display:none;position:fixed;inset:0;background:var(--white);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:3rem}
+.mob.open{display:flex}
+.mob a{font-family:'Cormorant',serif;font-size:30px;font-style:italic;color:var(--ink);text-decoration:none}
+.mob-close{position:absolute;top:1.75rem;right:2.5rem;background:none;border:none;font-size:24px;cursor:pointer;color:var(--mid)}
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 3rem 5rem;background:var(--white);position:relative;z-index:2}
+.hero-eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:2.5rem;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::after{content:'';flex:1;max-width:40px;height:1px;background:var(--line)}
+.hero h1{font-family:'Cormorant',serif;font-size:clamp(52px,6vw,82px);font-weight:300;line-height:1;letter-spacing:-.01em;color:var(--ink);margin-bottom:2rem}
+.hero h1 em{font-style:italic;display:block}
+.hero-body{font-size:14px;color:var(--mid);line-height:1.9;max-width:360px;margin-bottom:3rem}
+.hero-actions{display:flex;flex-direction:column;gap:12px;max-width:260px}
+.btn-solid{background:var(--ink);color:var(--white);padding:15px 32px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s;text-align:center;display:block}
+.btn-solid:hover{background:#333}
+.btn-line{border:1px solid var(--line);color:var(--mid);padding:15px 32px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:all .2s;text-align:center;display:block}
+.btn-line:hover{border-color:var(--ink);color:var(--ink)}
+.hero-badges{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-badge-num{font-family:'Cormorant',serif;font-size:30px;font-weight:300;color:var(--ink);line-height:1}
+.hero-badge-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-top:3px}
+.hero-right{background:var(--off);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-img{width:80%;aspect-ratio:3/4;background:var(--pale);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;position:relative}
+.hero-img-text{font-family:'Cormorant',serif;font-size:16px;font-style:italic;color:var(--mid)}
+.hero-badge-float{position:absolute;bottom:-1px;right:-1px;background:var(--ink);color:var(--white);padding:1rem 1.25rem;text-align:right}
+.hbf-num{font-family:'Cormorant',serif;font-size:26px;font-weight:300;line-height:1}
+.hbf-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:2px}
+.hero-float-review{position:absolute;top:2.5rem;left:2.5rem;background:var(--white);border:1px solid var(--line);padding:.875rem 1.125rem}
+.hfr-stars{color:var(--warm);font-size:12px;margin-bottom:3px}
+.hfr-text{font-size:11px;letter-spacing:.06em;color:var(--mid)}
+/* STRIP */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.75rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;background:var(--off)}
+.strip-item{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);display:flex;align-items:center;gap:10px}
+.strip-item::before{content:'—';color:var(--line)}
+/* ABOUT */
+.about{padding:7rem 3rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:1.25rem}
+.about h2{font-family:'Cormorant',serif;font-size:clamp(28px,3.5vw,46px);font-weight:300;line-height:1.15;margin-bottom:1.25rem}
+.about h2 em{font-style:italic}
+.about p{font-size:14px;color:var(--mid);line-height:1.95;margin-bottom:1rem}
+.about-line{width:28px;height:1px;background:var(--ink);margin:1.75rem 0}
+.team-list{display:flex;flex-direction:column}
+.team-item{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.team-name{font-size:14px;color:var(--ink)}
+.team-role{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.about-imgs{display:flex;flex-direction:column;gap:12px}
+.ai-main{aspect-ratio:3/4;background:var(--pale);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.ai-main span{font-family:'Cormorant',serif;font-size:14px;font-style:italic;color:var(--mid)}
+.ai-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ai-sm{aspect-ratio:1;background:var(--off);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.ai-sm span{font-size:11px;color:var(--mid);letter-spacing:.06em}
+/* CTA BANNER */
+.cta-banner{background:var(--ink);padding:5rem 3rem;text-align:center}
+.cta-banner h2{font-family:'Cormorant',serif;font-size:clamp(28px,4vw,48px);font-weight:300;color:var(--white);margin-bottom:1.5rem}
+.cta-banner h2 em{font-style:italic}
+.cta-banner p{font-size:14px;color:rgba(255,255,255,.4);max-width:400px;margin:0 auto 2rem;line-height:1.8}
+.btn-warm{background:var(--warm);color:var(--ink);padding:14px 36px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s;display:inline-block}
+.btn-warm:hover{background:#D8B892}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:3rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;background:var(--white)}
+.footer-logo{font-family:'Cormorant',serif;font-size:18px;color:var(--mid);margin-bottom:.75rem}
+.footer-col-title{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
+.footer-links{display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--ink)}
+.footer-bottom{border-top:1px solid var(--line);padding:1.25rem 3rem;display:flex;justify-content:space-between;background:var(--off)}
+.footer-copy{font-size:11px;color:var(--line);letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+@media(max-width:900px){
+  nav{padding:1.25rem 1.5rem}nav.scrolled{padding:.9rem 1.5rem}
+  .nav-links,.nav-book{display:none}.hamburger{display:flex}
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .hero-left{padding:7rem 1.5rem 4rem}
+  .strip{padding:1.5rem}
+  .about{grid-template-columns:1fr;gap:3rem;padding:4rem 1.5rem}
+  .cta-banner{padding:4rem 1.5rem}
+  footer{grid-template-columns:1fr;padding:2.5rem 1.5rem}
+  .footer-bottom{padding:1rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="logo">Forme <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="book.html" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <button class="mob-close" onclick="document.getElementById('mob').classList.remove('open')">×</button>
+  <a href="index.html" onclick="document.getElementById('mob').classList.remove('open')">Home</a>
+  <a href="services.html" onclick="document.getElementById('mob').classList.remove('open')">Services</a>
+  <a href="book.html" onclick="document.getElementById('mob').classList.remove('open')">Book Now</a>
+</div>
+<main>
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Precision Beauty · Sliema, Malta</div>
+    <h1>Beauty<br/>as <em>precise</em><br/>as you.</h1>
+    <p class="hero-body">Forme Studio is a precision beauty clinic in Sliema. We do less, better. Every treatment is thorough, unhurried, and tailored to exactly you.</p>
+    <div class="hero-actions">
+      <a href="book.html" class="btn-solid">Book a Treatment</a>
+      <a href="services.html" class="btn-line">View All Services</a>
+    </div>
+    <div class="hero-badges">
+      <div><div class="hero-badge-num">7+</div><div class="hero-badge-label">Years in Sliema</div></div>
+      <div><div class="hero-badge-num">4.9★</div><div class="hero-badge-label">Google Rating</div></div>
+      <div><div class="hero-badge-num">3k+</div><div class="hero-badge-label">Happy Clients</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-float-review"><div class="hfr-stars">★★★★★</div><div class="hfr-text">312 Google reviews</div></div>
+    <div class="hero-img">
+      <div class="hero-img-text">Forme Studio</div>
+      <div class="hero-badge-float"><div class="hbf-num">Sliema</div><div class="hbf-label">Malta</div></div>
+    </div>
+  </div>
+</section>
+<div class="strip reveal">
+  <div class="strip-item">Premium products only</div>
+  <div class="strip-item">Appointment-based · no walk-in rush</div>
+  <div class="strip-item">Fully qualified specialists</div>
+  <div class="strip-item">Kerastase · Dermalogica · OPI</div>
+</div>
+<section class="about reveal">
+  <div class="about-imgs d1">
+    <div class="ai-main"><span>The Studio</span></div>
+    <div class="ai-row"><div class="ai-sm"><span>Detail</span></div><div class="ai-sm"><span>Results</span></div></div>
+  </div>
+  <div class="d2">
+    <p class="about-label">About the Studio</p>
+    <h2>Where precision<br/><em>meets calm.</em></h2>
+    <div class="about-line"></div>
+    <p>Forme opened in Sliema in 2017 as a reaction to the noise of the typical salon. Loud music. Rushed appointments. Upselling at the desk. We wanted none of it.</p>
+    <p>We offer a focused menu of treatments performed by four specialists who genuinely know their craft. You get their full attention for the duration of your appointment. No double-booking. No interruptions.</p>
+    <div class="about-line"></div>
+    <div class="team-list">
+      <div class="team-item"><span class="team-name">Sara Camilleri</span><span class="team-role">Senior Stylist</span></div>
+      <div class="team-item"><span class="team-name">Lara Vella</span><span class="team-role">Skin Therapist</span></div>
+      <div class="team-item"><span class="team-name">Mia Grech</span><span class="team-role">Nail Technician</span></div>
+      <div class="team-item"><span class="team-name">Carmen Farrugia</span><span class="team-role">Colour Specialist</span></div>
+    </div>
+  </div>
+</section>
+<div class="cta-banner reveal">
+  <h2>Ready to book your<br/><em>next appointment?</em></h2>
+  <p>No commitment. Just tell us what you need and we'll find a time that works for you.</p>
+  <a href="book.html" class="btn-warm">Book Now</a>
+</div>
+</main>
+<footer>
+  <div><div class="footer-logo">Forme <span>Studio</span></div><p style="font-size:12px;color:var(--line);line-height:1.6">Precision beauty in Sliema, Malta. Appointment-based. Premium products only.</p></div>
+  <div><div class="footer-col-title">Navigate</div><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="book.html">Book Now</a></div></div>
+  <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="tel:+35699000000">+356 9900 0000</a><a href="mailto:hello@formestudio.mt">hello@formestudio.mt</a><a href="#">@formestudio.mt</a></div></div>
+</footer>
+<div class="footer-bottom"><span class="footer-copy">© 2026 Forme Studio · Sliema, Malta</span><span class="footer-copy">Precision Beauty</span></div>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

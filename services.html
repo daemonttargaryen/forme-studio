@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — Forme Studio, Sliema Malta</title>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--white:#FFF;--off:#F8F8F6;--pale:#F2F2EE;--line:#E0E0D8;--ink:#111110;--mid:#888880;--warm:#C8A882;--border:#E0E0D8}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:'Didact Gothic',sans-serif;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant',serif;font-size:22px;font-weight:300;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.logo span{font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s;border-bottom:1px solid transparent;padding-bottom:2px}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-book{color:var(--white) !important;background:var(--ink);padding:10px 24px;border:none !important}
+.nav-book:hover{background:#333 !important}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none}
+.hamburger span{display:block;width:20px;height:1px;background:var(--ink)}
+.mob{display:none;position:fixed;inset:0;background:var(--white);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:3rem}
+.mob.open{display:flex}
+.mob a{font-family:'Cormorant',serif;font-size:30px;font-style:italic;color:var(--ink);text-decoration:none}
+.mob-close{position:absolute;top:1.75rem;right:2.5rem;background:none;border:none;font-size:24px;cursor:pointer;color:var(--mid)}
+/* PAGE HERO */
+.page-hero{padding:8rem 3rem 4rem;border-bottom:1px solid var(--line);background:var(--off)}
+.page-hero-inner{max-width:1100px;margin:0 auto}
+.page-hero-pre{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
+.page-hero h1{font-family:'Cormorant',serif;font-size:clamp(36px,5vw,64px);font-weight:300;color:var(--ink);line-height:1.05}
+.page-hero h1 em{font-style:italic}
+.page-hero-sub{font-size:14px;color:var(--mid);line-height:1.9;max-width:480px;margin-top:1.25rem}
+/* SERVICES */
+.services-section{padding:6rem 3rem;background:var(--ink)}
+.services-inner{max-width:1100px;margin:0 auto}
+.services-top{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;align-items:end}
+.services-top h2{font-family:'Cormorant',serif;font-size:clamp(30px,4vw,48px);font-weight:300;color:var(--white);line-height:1.1}
+.services-top h2 em{font-style:italic}
+.services-top p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.9}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.service-card{background:var(--ink);padding:2.5rem 2rem;transition:background .25s;cursor:default}
+.service-card:hover{background:#1A1A18}
+.sc-num{font-family:'Cormorant',serif;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.2);margin-bottom:1.5rem}
+.sc-name{font-family:'Cormorant',serif;font-size:22px;font-weight:300;color:var(--white);margin-bottom:.75rem}
+.sc-desc{font-size:12px;color:rgba(255,255,255,.35);line-height:1.8;margin-bottom:1.5rem}
+.sc-from{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--warm)}
+/* PROCESS */
+.process{padding:6rem 3rem;background:var(--off)}
+.process-inner{max-width:1100px;margin:0 auto}
+.process-header{text-align:center;margin-bottom:4rem}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
+.section-h{font-family:'Cormorant',serif;font-size:clamp(28px,3.5vw,44px);font-weight:300;color:var(--ink);line-height:1.1}
+.section-h em{font-style:italic}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.process-steps::before{content:'';position:absolute;top:19px;left:12.5%;right:12.5%;height:1px;background:var(--line);z-index:0}
+.step{padding:0 1.5rem;text-align:center;position:relative;z-index:1}
+.step-circle{width:38px;height:38px;border:1px solid var(--line);background:var(--off);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:'Cormorant',serif;font-size:14px;font-style:italic;color:var(--ink)}
+.step-title{font-size:13px;color:var(--ink);margin-bottom:.5rem}
+.step-desc{font-size:12px;color:var(--mid);line-height:1.7}
+/* TESTIMONIALS */
+.testimonials{padding:6rem 3rem;background:var(--white);border-top:1px solid var(--line)}
+.testimonials-inner{max-width:1100px;margin:0 auto}
+.test-label{text-align:center;margin-bottom:3rem}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.test-card{background:var(--white);padding:2rem}
+.test-stars{color:var(--warm);font-size:12px;letter-spacing:.08em;margin-bottom:1rem}
+.test-text{font-family:'Cormorant',serif;font-size:18px;font-style:italic;font-weight:300;color:var(--ink);line-height:1.6;margin-bottom:1.25rem}
+.test-author{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+/* PRICING TABLE */
+.pricing{padding:6rem 3rem;background:var(--pale)}
+.pricing-inner{max-width:860px;margin:0 auto}
+.pricing-header{text-align:center;margin-bottom:3rem}
+.price-table{width:100%;border-collapse:collapse}
+.price-table thead tr{border-bottom:2px solid var(--ink)}
+.price-table th{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);padding:.875rem 1rem;text-align:left;font-weight:400}
+.price-table tbody tr{border-bottom:1px solid var(--line);transition:background .15s}
+.price-table tbody tr:hover{background:var(--off)}
+.price-table td{padding:1rem;font-size:13px;color:var(--ink)}
+.price-table td:last-child{color:var(--mid);font-family:'Cormorant',serif;font-size:16px}
+.pt-cat{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);background:var(--pale);padding:.6rem 1rem;font-style:normal}
+/* CTA */
+.cta-banner{background:var(--ink);padding:5rem 3rem;text-align:center}
+.cta-banner h2{font-family:'Cormorant',serif;font-size:clamp(28px,4vw,44px);font-weight:300;color:var(--white);margin-bottom:1.5rem}
+.cta-banner h2 em{font-style:italic}
+.cta-banner p{font-size:14px;color:rgba(255,255,255,.4);max-width:400px;margin:0 auto 2rem;line-height:1.8}
+.btn-warm{background:var(--warm);color:var(--ink);padding:14px 36px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .2s;display:inline-block}
+.btn-warm:hover{background:#D8B892}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:3rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;background:var(--white)}
+.footer-logo{font-family:'Cormorant',serif;font-size:18px;color:var(--mid);margin-bottom:.75rem}
+.footer-col-title{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
+.footer-links{display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--ink)}
+.footer-bottom{border-top:1px solid var(--line);padding:1.25rem 3rem;display:flex;justify-content:space-between;background:var(--off)}
+.footer-copy{font-size:11px;color:var(--line);letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){
+  nav{padding:.9rem 1.5rem}
+  .nav-links,.nav-book{display:none}.hamburger{display:flex}
+  .page-hero{padding:6rem 1.5rem 3rem}
+  .services-section,.process,.testimonials,.pricing,.cta-banner{padding:4rem 1.5rem}
+  .services-top,.service-grid,.test-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr;gap:2rem}
+  .process-steps::before{display:none}
+  footer{grid-template-columns:1fr;padding:2.5rem 1.5rem}
+  .footer-bottom{padding:1rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Forme <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="book.html" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <button class="mob-close" onclick="document.getElementById('mob').classList.remove('open')">×</button>
+  <a href="index.html" onclick="document.getElementById('mob').classList.remove('open')">Home</a>
+  <a href="services.html" onclick="document.getElementById('mob').classList.remove('open')">Services</a>
+  <a href="book.html" onclick="document.getElementById('mob').classList.remove('open')">Book Now</a>
+</div>
+<main>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-hero-pre">What We Offer</p>
+    <h1>Our <em>Services</em></h1>
+    <p class="page-hero-sub">A focused menu of treatments done exceptionally well. We consult before we touch — because every client is different.</p>
+  </div>
+</div>
+<section class="services-section reveal">
+  <div class="services-inner">
+    <div class="services-top">
+      <h2>What we<br/><em>do best.</em></h2>
+      <p>We don't try to do everything. We do a few things with the right products, the right time, and the right person for your needs.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card"><div class="sc-num">01</div><div class="sc-name">Hair & Colour</div><div class="sc-desc">Cuts, colour, balayage, highlights and Kerastase treatments. Every appointment begins with a consultation — no exceptions.</div><div class="sc-from">From €40</div></div>
+      <div class="service-card"><div class="sc-num">02</div><div class="sc-name">Skin & Facials</div><div class="sc-desc">Dermalogica-certified facials, deep cleansing, brightening and anti-ageing treatments for all skin types.</div><div class="sc-from">From €60</div></div>
+      <div class="service-card"><div class="sc-num">03</div><div class="sc-name">Nails</div><div class="sc-desc">Manicures, pedicures, OPI gel and shellac. Meticulous finishing. Long-lasting results you won't have to think about.</div><div class="sc-from">From €28</div></div>
+      <div class="service-card"><div class="sc-num">04</div><div class="sc-name">Brow & Lash</div><div class="sc-desc">Shaping, tinting, lamination and lash lifts by a dedicated specialist. Precision framing for your face.</div><div class="sc-from">From €22</div></div>
+      <div class="service-card"><div class="sc-num">05</div><div class="sc-name">Waxing</div><div class="sc-desc">Full body and facial waxing with Lycon premium wax. Gentle, precise, and long-lasting.</div><div class="sc-from">From €18</div></div>
+      <div class="service-card"><div class="sc-num">06</div><div class="sc-name">Bridal Packages</div><div class="sc-desc">Full bridal packages with trial included. On-location available for your wedding day. Enquire for a tailored quote.</div><div class="sc-from">On request</div></div>
+    </div>
+  </div>
+</section>
+<section class="pricing reveal">
+  <div class="pricing-inner">
+    <div class="pricing-header">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="section-h">Clear prices, <em>no surprises.</em></h2>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Treatment</th><th>Detail</th><th>From</th></tr></thead>
+      <tbody>
+        <tr><td colspan="3" class="pt-cat">Hair</td></tr>
+        <tr><td>Women's Cut & Blowdry</td><td>Includes consultation and finish</td><td>€40</td></tr>
+        <tr><td>Men's Cut</td><td>Scissor or clipper, includes finish</td><td>€25</td></tr>
+        <tr><td>Balayage / Highlights</td><td>Full or partial, Kerastase toner included</td><td>€85</td></tr>
+        <tr><td>Full Colour</td><td>Roots to ends, gloss treatment included</td><td>€70</td></tr>
+        <tr><td>Kerastase Treatment</td><td>Fusio-Dose in-salon treatment</td><td>€30</td></tr>
+        <tr><td colspan="3" class="pt-cat">Skin</td></tr>
+        <tr><td>Classic Facial</td><td>60 min Dermalogica facial</td><td>€60</td></tr>
+        <tr><td>Brightening Facial</td><td>75 min with vitamin C and enzyme peel</td><td>€75</td></tr>
+        <tr><td>Anti-Ageing Facial</td><td>90 min with ultrasonic and LED light</td><td>€95</td></tr>
+        <tr><td colspan="3" class="pt-cat">Nails</td></tr>
+        <tr><td>Manicure</td><td>Classic or OPI gel</td><td>€28</td></tr>
+        <tr><td>Pedicure</td><td>Classic or OPI gel</td><td>€35</td></tr>
+        <tr><td>Gel Removal & Reapplication</td><td>Includes nail conditioning treatment</td><td>€38</td></tr>
+        <tr><td colspan="3" class="pt-cat">Brow & Lash</td></tr>
+        <tr><td>Brow Shape & Tint</td><td>Wax or thread + HD tint</td><td>€22</td></tr>
+        <tr><td>Brow Lamination</td><td>Includes shape and tint</td><td>€45</td></tr>
+        <tr><td>Lash Lift & Tint</td><td>6–8 week lasting results</td><td>€50</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="process reveal">
+  <div class="process-inner">
+    <div class="process-header">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="section-h">Simple from <em>start to finish.</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="step"><div class="step-circle">i</div><div class="step-title">Book Online</div><div class="step-desc">Choose your treatment and a time that suits. Instant confirmation sent to your phone.</div></div>
+      <div class="step"><div class="step-circle">ii</div><div class="step-title">Consultation</div><div class="step-desc">Every appointment starts with a short consultation so we understand exactly what you want.</div></div>
+      <div class="step"><div class="step-circle">iii</div><div class="step-title">Treatment</div><div class="step-desc">Your full allocated time with your specialist's undivided attention. No rushing.</div></div>
+      <div class="step"><div class="step-circle">iv</div><div class="step-title">Aftercare</div><div class="step-desc">Personalised aftercare guidance sent after every appointment. We're always a message away.</div></div>
+    </div>
+  </div>
+</section>
+<section class="testimonials reveal">
+  <div class="testimonials-inner">
+    <div class="test-label"><p class="eyebrow" style="text-align:center">What Clients Say</p></div>
+    <div class="test-grid">
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"I've been going to Forme for four years. I've never once left disappointed. Sara just knows."</div><div class="test-author">Maria T. — Sliema</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"The most relaxed I've ever felt in a beauty studio. Quiet, unhurried, and the results are perfect."</div><div class="test-author">Claire B. — St. Julian's</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"Lara's facials are extraordinary. My skin has never looked better. Wouldn't go anywhere else."</div><div class="test-author">Anna G. — Valletta</div></div>
+    </div>
+  </div>
+</section>
+<div class="cta-banner reveal">
+  <h2>Seen something<br/><em>you'd like?</em></h2>
+  <p>Book online in under a minute. We'll confirm your appointment within a few hours.</p>
+  <a href="book.html" class="btn-warm">Book a Treatment</a>
+</div>
+</main>
+<footer>
+  <div><div class="footer-logo">Forme <span style="font-style:italic">Studio</span></div><p style="font-size:12px;color:var(--line);line-height:1.6">Precision beauty in Sliema, Malta.</p></div>
+  <div><div class="footer-col-title">Navigate</div><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="book.html">Book Now</a></div></div>
+  <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="tel:+35699000000">+356 9900 0000</a><a href="mailto:hello@formestudio.mt">hello@formestudio.mt</a><a href="#">@formestudio.mt</a></div></div>
+</footer>
+<div class="footer-bottom"><span class="footer-copy">© 2026 Forme Studio · Sliema, Malta</span><span class="footer-copy">Precision Beauty</span></div>
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

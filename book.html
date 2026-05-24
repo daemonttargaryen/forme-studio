@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Book — Forme Studio, Sliema Malta</title>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--white:#FFF;--off:#F8F8F6;--pale:#F2F2EE;--line:#E0E0D8;--ink:#111110;--mid:#888880;--warm:#C8A882}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:'Didact Gothic',sans-serif;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.logo{font-family:'Cormorant',serif;font-size:22px;font-weight:300;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.logo span{font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .2s;border-bottom:1px solid transparent;padding-bottom:2px}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-book{color:var(--white)!important;background:var(--ink);padding:10px 24px;border:none!important}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none}
+.hamburger span{display:block;width:20px;height:1px;background:var(--ink)}
+.mob{display:none;position:fixed;inset:0;background:var(--white);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:3rem}
+.mob.open{display:flex}
+.mob a{font-family:'Cormorant',serif;font-size:30px;font-style:italic;color:var(--ink);text-decoration:none}
+.mob-close{position:absolute;top:1.75rem;right:2.5rem;background:none;border:none;font-size:24px;cursor:pointer;color:var(--mid)}
+.page-hero{padding:8rem 3rem 4rem;border-bottom:1px solid var(--line);background:var(--off)}
+.page-hero-inner{max-width:1100px;margin:0 auto}
+.page-hero-pre{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
+.page-hero h1{font-family:'Cormorant',serif;font-size:clamp(36px,5vw,64px);font-weight:300;color:var(--ink);line-height:1.05}
+.page-hero h1 em{font-style:italic}
+.contact-section{padding:6rem 3rem}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;align-items:start}
+.c-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);margin-bottom:1.25rem}
+.c-h{font-family:'Cormorant',serif;font-size:clamp(28px,3vw,40px);font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:1.25rem}
+.c-h em{font-style:italic}
+.c-line{width:28px;height:1px;background:var(--ink);margin-bottom:2rem}
+.c-info{display:flex;flex-direction:column;gap:1.5rem}
+.ci-l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:3px}
+.ci-v{font-size:14px;color:var(--ink);line-height:1.65}
+.hours-table{width:100%;margin-top:.5rem}
+.hours-table tr td{font-size:13px;padding:3px 0;color:var(--ink)}
+.hours-table tr td:last-child{color:var(--mid);text-align:right}
+.form-group{margin-bottom:1.1rem}
+.form-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:6px}
+.form-input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--ink);color:var(--ink);padding:10px 0;font-size:13px;font-family:'Didact Gothic',sans-serif;transition:border-color .2s;outline:none}
+.form-input:focus{border-bottom-color:#555}
+.form-input::placeholder{color:var(--line)}
+select.form-input{cursor:pointer;appearance:none;-webkit-appearance:none;-moz-appearance:none}
+textarea.form-input{resize:none;min-height:90px;border:1px solid var(--line);padding:10px;border-bottom:1px solid var(--ink)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.form-submit{background:var(--ink);color:var(--white);border:none;padding:14px 36px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:'Didact Gothic',sans-serif;transition:background .2s;margin-top:1rem}
+.form-submit:hover{background:#333}
+.form-success{display:none;font-size:13px;color:var(--mid);letter-spacing:.06em;margin-top:1rem}
+.form-success.show{display:block}
+footer{border-top:1px solid var(--line);padding:3rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;background:var(--white)}
+.footer-logo{font-family:'Cormorant',serif;font-size:18px;color:var(--mid);margin-bottom:.75rem}
+.footer-col-title{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem}
+.footer-links{display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--ink)}
+.footer-bottom{border-top:1px solid var(--line);padding:1.25rem 3rem;display:flex;justify-content:space-between;background:var(--off)}
+.footer-copy{font-size:11px;color:var(--line);letter-spacing:.08em}
+@media(max-width:900px){
+  nav{padding:.9rem 1.5rem}.nav-links,.nav-book{display:none}.hamburger{display:flex}
+  .page-hero{padding:6rem 1.5rem 3rem}
+  .contact-section{padding:4rem 1.5rem}
+  .contact-inner{grid-template-columns:1fr;gap:3rem}
+  .form-row{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;padding:2.5rem 1.5rem}
+  .footer-bottom{padding:1rem 1.5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Forme <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="book.html" class="active nav-book">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+  <button class="mob-close" onclick="document.getElementById('mob').classList.remove('open')">×</button>
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="book.html">Book Now</a>
+</div>
+<main>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-hero-pre">Appointments</p>
+    <h1>Book a <em>Treatment</em></h1>
+  </div>
+</div>
+<section class="contact-section">
+  <div class="contact-inner">
+    <div>
+      <p class="c-label">Find Us</p>
+      <h2 class="c-h">Come in.<br/><em>We're ready.</em></h2>
+      <div class="c-line"></div>
+      <div class="c-info">
+        <div><div class="ci-l">Address</div><div class="ci-v">18, Triq ix-Xatt<br/>Sliema SLM 1021</div></div>
+        <div><div class="ci-l">Hours</div>
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>9:00 – 19:00</td></tr>
+            <tr><td>Saturday</td><td>9:00 – 18:00</td></tr>
+            <tr><td>Sunday</td><td>10:00 – 14:00</td></tr>
+          </table>
+        </div>
+        <div><div class="ci-l">WhatsApp & Phone</div><div class="ci-v">+356 9900 0000</div></div>
+        <div><div class="ci-l">Email</div><div class="ci-v">hello@formestudio.mt</div></div>
+        <div><div class="ci-l">Instagram</div><div class="ci-v">@formestudio.mt</div></div>
+      </div>
+    </div>
+    <form onsubmit="submit(event)">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-input" placeholder="Your name" required/></div>
+        <div class="form-group"><label class="form-label">Phone / WhatsApp</label><input type="tel" class="form-input" placeholder="+356"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@email.com" required/></div>
+      <div class="form-group"><label class="form-label">Treatment</label>
+        <select class="form-input"><option value="">Choose a service...</option><option>Hair & Colour</option><option>Skin & Facials</option><option>Nails</option><option>Brow & Lash</option><option>Waxing</option><option>Bridal Package</option></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Preferred Date</label><input type="date" class="form-input"/></div>
+        <div class="form-group"><label class="form-label">Preferred Time</label>
+          <select class="form-input"><option>Morning (9–12)</option><option>Afternoon (12–16)</option><option>Late afternoon (16–19)</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Notes</label><textarea class="form-input" placeholder="Anything we should know..."></textarea></div>
+      <button type="submit" class="form-submit">Request Booking</button>
+      <div class="form-success" id="fs">— Request received. We'll confirm within a few hours.</div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div><div class="footer-logo">Forme <span style="font-style:italic">Studio</span></div><p style="font-size:12px;color:var(--line);line-height:1.6">Precision beauty in Sliema, Malta.</p></div>
+  <div><div class="footer-col-title">Navigate</div><div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="book.html">Book Now</a></div></div>
+  <div><div class="footer-col-title">Contact</div><div class="footer-links"><a href="tel:+35699000000">+356 9900 0000</a><a href="mailto:hello@formestudio.mt">hello@formestudio.mt</a></div></div>
+</footer>
+<div class="footer-bottom"><span class="footer-copy">© 2026 Forme Studio · Sliema, Malta</span><span class="footer-copy">Precision Beauty</span></div>
+<script>
+function submit(e){e.preventDefault();document.getElementById('fs').classList.add('show');e.target.querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true)}
+</script>
+</body>
+</html>
